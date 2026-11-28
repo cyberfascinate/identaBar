@@ -91,7 +91,7 @@ IdentaBar development follows our unified [Product Roadmap](ROADMAP.md). If you 
 * **DID Resolution (Phase 4):** Integrate decentralized identifier (`did:creduent` and `did:web`) parsing into the background service worker.
 
 ### vscode-extension/ (IDE Integration Client)
-* **Editor Diagnostics (Phase 3):** Implement inline squiggly error underlines and Problems panel messages for invalid or expired `agent.json` files.
+* **Editor Diagnostics (Phase 3):** Implement inline squiggly error underlines and Problems panel messages for invalid or expired `creduent.json` files.
 * **In-IDE Playground (Phase 3):** Help construct a WebView panel allowing local key generation and document signing without registry interaction.
 * **CDT Chain Visualizer (Phase 4):** Render collapsible tree views of Creduent Delegation Token chains in the custom sidebar explorer.
 

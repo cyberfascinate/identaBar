@@ -29,7 +29,7 @@ IdentaBar is the official client verification suite for the Creduent Protocol. I
 
 - [x] **Unified Cryptographic Engine:** Standardized Ed25519 validation and JCS canonicalization (RFC 8785) into a single cross-platform `shared/` module used identically by both clients.
 - [x] **Browser Extension (Manifest V3):** Real-time trust badges in the toolbar (Trusted, Verified, Warning, Danger, Unverified), live registry lookups against `creduent.idevsec.com`, and a DevTools verification playground.
-- [x] **VS Code Extension:** Workspace `agent.json` scanner, live Ed25519 verification via Node.js native `crypto`, status bar badge, Explorer panel, zero-trust task gating, and identity initialization wizard.
+- [x] **VS Code Extension:** Workspace `creduent.json` scanner, live Ed25519 verification via Node.js native `crypto`, status bar badge, Explorer panel, zero-trust task gating, and identity initialization wizard.
 - [x] **Multi-Section VS Code Sidebar:** Four dedicated sidebar views - Workspace Agents, Detected Frameworks, Registries, and Help and Feedback.
 - [x] **AI Framework Detection:** Automatic scanning of `package.json`, `requirements.txt`, and `pyproject.toml` for AI agent frameworks (Langchain, CrewAI, AutoGen, LlamaIndex, Semantic Kernel, and others).
 - [x] **One-Click Agent Registration:** Inline action on detected frameworks to auto-generate Ed25519 keypairs and publish directly to the Creduent registry from the IDE.
@@ -46,7 +46,7 @@ IdentaBar is the official client verification suite for the Creduent Protocol. I
 
 - [ ] **Chrome Web Store Launch:** Ship the Manifest V3 browser extension on the Google Chrome Web Store.
 - [ ] **Microsoft Edge Add-ons Launch:** Publish to the Microsoft Edge Add-ons store.
-- [ ] **Schema v2.0 Client Parsing:** Update both clients to parse the decoupled v2.0 `agent.json` structure (cryptographic identity fields separated from transient policy and capability declarations) while maintaining backward compatibility with v1.x flat documents.
+- [ ] **Schema v2.0 Client Parsing:** Update both clients to parse the decoupled v2.0 `creduent.json` structure (cryptographic identity fields separated from transient policy and capability declarations) while maintaining backward compatibility with v1.x flat documents.
 - [ ] **Attestation Expiry Indicators:** Surface 7-day pre-expiry warnings in both clients - countdown in the VS Code status bar and Explorer panel, and an "Expiring Soon" badge in the browser popup - tied to the Creduent 30-day TTL window.
 - [ ] **Local Cache Optimization (5-min TTL):** Implement an in-memory LRU cache in both clients to minimize redundant registry calls, consistent with the Creduent Phase 4 edge-caching strategy.
 - [ ] **Capability-Level Trust Breakdown:** Show per-capability attestation status (e.g. `osint: Verified`, `code_execution: Unverified`) in the VS Code Explorer tree and browser popup attestation card.
@@ -58,9 +58,9 @@ IdentaBar is the official client verification suite for the Creduent Protocol. I
 **Goal:** Make agent trust status visible exactly where developers build, review, and share agent code - not just in a toolbar.
 **Creduent Alignment:** Protocol Phase 4 (Creduent Playground, Identity-Based Rate Limiting, Agent Discovery API, Framework Integrations: LangChain, LlamaIndex, Semantic Kernel).
 
-- [ ] **Inline Editor Diagnostics (VS Code):** Native VS Code diagnostics with squiggly underlines and Problems panel entries on invalid or expired `agent.json` files - flagging signature mismatches, schema violations, and missing required fields in real-time.
+- [ ] **Inline Editor Diagnostics (VS Code):** Native VS Code diagnostics with squiggly underlines and Problems panel entries on invalid or expired `creduent.json` files - flagging signature mismatches, schema violations, and missing required fields in real-time.
 - [x] **One-Click Registration (VS Code):** Inline action button on detected AI frameworks that auto-generates keys and publishes directly via the Creduent API without leaving the IDE.
-- [ ] **In-Client Attestation Sandbox:** Creduent Playground embedded as a VS Code WebView panel and an expanded DevTools panel in the browser - full local keypair generation, `agent.json` signing, and signature verification without touching the registry.
+- [ ] **In-Client Attestation Sandbox:** Creduent Playground embedded as a VS Code WebView panel and an expanded DevTools panel in the browser - full local keypair generation, `creduent.json` signing, and signature verification without touching the registry.
 - [ ] **Public Platform Trust Cards (Browser):** Non-obtrusive inline trust overlays injected on GitHub repository views, Hugging Face model cards, and npm package pages when they reference Creduent-declared agent identities.
 - [ ] **Agent Discovery Panel:** VS Code sidebar tab and browser action tab querying the Creduent `GET /agents?capability=X` discovery API so developers can explore and verify the full registered agent ecosystem by capability.
 - [x] **Framework Integration Hints (VS Code):** When Langchain, CrewAI, AutoGen, OpenAI Agents SDK, and other frameworks are detected in the workspace, they are surfaced in the dedicated "Detected Frameworks" sidebar view with smart registration defaults pre-populated.
@@ -70,12 +70,12 @@ IdentaBar is the official client verification suite for the Creduent Protocol. I
 ## Phase 4: Delegation, Hardware Trust and Governance - 2027+
 
 **Goal:** Visualize and audit the full cryptographic proof chains that Creduent Phase 5 introduces - from delegation tokens to hardware enclave attestations.
-**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Instruction and Prompt Integrity CREDUENT-006, Verifiable Audit Logging, TPM Attestation, DID Interoperability, IANA agent:// Registration).
+**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Instruction and Prompt Integrity CREDUENT-006, Verifiable Audit Logging, TPM Attestation, DID Interoperability, IANA creduent:// Registration).
 
 - [ ] **CDT Chain Visualization:** Parse and render Creduent Delegation Token (CDT) chains in the VS Code Explorer sidebar and browser popup - showing the full authorization provenance path as a collapsible, human-readable audit trail.
 - [ ] **Intent-to-Action Audit View (CREDUENT-007):** Display the cryptographically signed execution trace for agents implementing the CDT binding specification, letting developers and auditors verify that an agent's runtime actions matched its declared authorization scope.
 - [ ] **Prompt and Model Integrity Indicator (CREDUENT-006):** Badge for agents that publish signed system prompt hashes and model version identifiers - flagging mid-session prompt tampering in the VS Code Problems panel and browser popup.
 - [ ] **Hardware-Attested Trust Tier:** Distinct "Hardware Verified" badge in the VS Code status bar and browser toolbar when an agent's attestation includes a verified TPM 2.0 quote or Intel SGX / AWS Nitro enclave measurement.
 - [ ] **DID Resolution Support:** Resolve `did:creduent` and `did:web` decentralized identifiers natively in both clients, supporting agents not registered with the IDevSec reference registry.
-- [ ] **agent:// URI Handler (Browser):** Register as a native protocol handler for `agent://` URIs once the scheme is formally registered with IANA.
+- [ ] **creduent:// URI Handler (Browser):** Register as a native protocol handler for `creduent://` URIs once the scheme is formally registered with IANA.
 - [ ] **Offline Verification Mode:** Cache the Creduent registry root public key locally and fall back to purely offline Ed25519 validation when the registry is unreachable.

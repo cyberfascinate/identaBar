@@ -5,6 +5,11 @@ All notable changes to the IdentaBar project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-28
+
+### Changed
+- **IANA `creduent://` URI Migration**: Updated `shared/verification.js`, Browser Extension (`background.js`, `popup.js`, `devtools/panel.js`), and VS Code Extension (`src/extension.ts`) to use `creduent://` and `creduent.json` (`/.well-known/creduent.json`) as primary while preserving backward compatibility for legacy `agent://` URIs and `/.well-known/agent.json`.
+
 ## [1.1.2] - 2026-08-06
 
 ### Added

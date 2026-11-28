@@ -34,7 +34,7 @@ Available on: [Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/i
 
 A desktop integration extension for Visual Studio Code and VSCodium.
 
-Scans workspace folders for `agent.json` files, performs local Ed25519 signature verification, and displays trust status in the status bar. Provides a multi-section sidebar with four views: Workspace Agents, Detected Frameworks, Registries, and Help and Feedback. Enables one-click keypair generation and live agent registration directly to the Creduent registry from inside the IDE.
+Scans workspace folders for `creduent.json` files, performs local Ed25519 signature verification, and displays trust status in the status bar. Provides a multi-section sidebar with four views: Workspace Agents, Detected Frameworks, Registries, and Help and Feedback. Enables one-click keypair generation and live agent registration directly to the Creduent registry from inside the IDE.
 
 Available on: [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=IDevSec.identabar) | [Open VSX Registry](https://open-vsx.org/extension/IDevSec/identabar)
 
@@ -44,7 +44,7 @@ Available on: [Visual Studio Marketplace](https://marketplace.visualstudio.com/i
 
 Both clients follow the same zero-dependency cryptographic verification process:
 
-1. **Resolution:** Detects agent metadata declarations via `agent.json` files or `.well-known/agent.json` discovery.
+1. **Resolution:** Detects agent metadata declarations via `creduent.json` files or `.well-known/creduent.json` discovery.
 2. **Registry Fetch:** Connects to the resolver at `https://creduent.idevsec.com` to retrieve the agent's JCS attestation record.
 3. **Local Validation:** Verifies the document signature locally using the native Web Crypto API in browsers or the native `crypto` module in VS Code. No data leaves the client.
 4. **Enforcement:** Validates revocation status and expiration timestamps (`valid_until` / `expires_at`) and updates trust indicators accordingly.

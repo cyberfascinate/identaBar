@@ -120,18 +120,18 @@ export function activate(context: vscode.ExtensionContext) {
         runWorkspaceVerification();
     }
 
-    // File watcher to listen to real-time agent.json changes
-    const agentWatcher = vscode.workspace.createFileSystemWatcher("**/agent.json");
+    // File watcher to listen to real-time creduent.json / agent.json changes
+    const agentWatcher = vscode.workspace.createFileSystemWatcher("**/{creduent,agent}.json");
     agentWatcher.onDidChange(() => {
-        outputChannel.appendLine("[IdentaBar] agent.json change detected. Re-verifying...");
+        outputChannel.appendLine("[IdentaBar] Identity file change detected. Re-verifying...");
         runWorkspaceVerification(true);
     });
     agentWatcher.onDidCreate(() => {
-        outputChannel.appendLine("[IdentaBar] New agent.json detected. Re-verifying...");
+        outputChannel.appendLine("[IdentaBar] New identity file detected. Re-verifying...");
         runWorkspaceVerification(true);
     });
     agentWatcher.onDidDelete(() => {
-        outputChannel.appendLine("[IdentaBar] agent.json deleted. Re-verifying...");
+        outputChannel.appendLine("[IdentaBar] Identity file deleted. Re-verifying...");
         attestationCache.clear();
         runWorkspaceVerification(true);
     });
@@ -162,8 +162,12 @@ async function runWorkspaceVerification(forceRefresh = false) {
     for (const folder of folders) {
         const rootPath = folder.uri.fsPath;
 
-        // Look in common directories (.well-known/agent.json, public/.well-known/agent.json, and .creduent/agent.json)
+        // Look in common directories (creduent.json primary, legacy agent.json fallback)
         const pathsToCheck = [
+            path.join(rootPath, ".well-known", "creduent.json"),
+            path.join(rootPath, "public", ".well-known", "creduent.json"),
+            path.join(rootPath, ".creduent", "creduent.json"),
+            path.join(rootPath, "creduent.json"),
             path.join(rootPath, ".well-known", "agent.json"),
             path.join(rootPath, "public", ".well-known", "agent.json"),
             path.join(rootPath, ".creduent", "agent.json"),
@@ -435,7 +439,7 @@ class AgentTreeProvider implements vscode.TreeDataProvider<AgentTreeItem> {
             return Promise.resolve(
                 this.agents.map((a) => {
                     // Display cleaner labels for agents (strip prefix schema)
-                    const cleanLabel = a.agentId.replace("agent://", "");
+                    const cleanLabel = a.agentId.replace(/^(creduent|agent):\/\//, "");
                     const statusText = a.status.toUpperCase();
                     const desc = `${a.owner} • ${statusText}`;
                     return new AgentTreeItem(
@@ -526,8 +530,11 @@ async function createAgentIdentity(detectedFramework?: string) {
 
     const agentId = await vscode.window.showInputBox({
         prompt: "Enter your Agent URI",
-        placeHolder: "agent://yourorg/youragent",
-        validateInput: (text) => (text.startsWith("agent://") ? null : "URI must start with agent://"),
+        placeHolder: "creduent://yourorg/youragent",
+        validateInput: (text) =>
+            text.startsWith("creduent://") || text.startsWith("agent://")
+                ? null
+                : "URI must start with creduent:// (or legacy agent://)",
     });
     if (!agentId) {
         return;
@@ -600,7 +607,7 @@ async function createAgentIdentity(detectedFramework?: string) {
             fs.mkdirSync(creduentDir, { recursive: true });
         }
 
-        const agentJsonPath = path.join(creduentDir, "agent.json");
+        const agentJsonPath = path.join(creduentDir, "creduent.json");
         const privateKeyPath = path.join(creduentDir, "private.pem");
 
         fs.writeFileSync(agentJsonPath, JSON.stringify(finalAgentJson, null, 2), "utf8");
@@ -620,7 +627,7 @@ async function createAgentIdentity(detectedFramework?: string) {
         }
 
         vscode.window.showInformationMessage(
-            `Agent identity initialized! Metadata saved to .creduent/agent.json. Private key saved safely ${gitignoreUpdated ? "(automatically added to .gitignore)" : "to .creduent/private.pem"}.`
+            `Agent identity initialized! Metadata saved to .creduent/creduent.json. Private key saved safely ${gitignoreUpdated ? "(automatically added to .gitignore)" : "to .creduent/private.pem"}.`
         );
         outputChannel.appendLine(`[Success] Created identity for ${agentId}. Public Key: ${publicKeyStr}`);
 
@@ -632,7 +639,7 @@ async function createAgentIdentity(detectedFramework?: string) {
         
         if (publishAction === "Yes, Publish") {
             const proceed = await vscode.window.showWarningMessage(
-                `Prerequisites for Registration:\n1. Upload .creduent/agent.json to https://${domain}/.well-known/agent.json\n2. Add a DNS TXT record: _creduent.${domain} => ${agentId}\n\nHave you completed these steps?`,
+                `Prerequisites for Registration:\n1. Upload .creduent/creduent.json to https://${domain}/.well-known/creduent.json\n2. Add a DNS TXT record: _creduent.${domain} => ${agentId}\n\nHave you completed these steps?`,
                 "Yes, Publish Now", "Cancel"
             );
             if (proceed !== "Yes, Publish Now") {
@@ -647,7 +654,7 @@ async function createAgentIdentity(detectedFramework?: string) {
             const payload = JSON.stringify({
                 agent_id: agentId,
                 domain: domain,
-                agent_json_url: `https://${domain}/.well-known/agent.json`
+                agent_json_url: `https://${domain}/.well-known/creduent.json`
             });
             
             outputChannel.appendLine(`[IdentaBar] Sending registration to ${registerEndpoint}...`);

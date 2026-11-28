@@ -181,8 +181,12 @@
      * Returns a unified validation result: { isValid, status, message, attestation }
      */
     function fetchAndVerifyRegistryAttestation(agentId, registryUrl) {
-        var cleanAgentId =
-            agentId.startsWith("agent:/") && !agentId.startsWith("agent://") ? "agent://" + agentId.slice(7) : agentId;
+        var cleanAgentId = agentId;
+        if (agentId.startsWith("creduent:/") && !agentId.startsWith("creduent://")) {
+            cleanAgentId = "creduent://" + agentId.slice(10);
+        } else if (agentId.startsWith("agent:/") && !agentId.startsWith("agent://")) {
+            cleanAgentId = "agent://" + agentId.slice(7);
+        }
 
         var attestUrl = registryUrl + "/attest/" + encodeURIComponent(cleanAgentId);
         var pubKeyUrl = registryUrl + "/public-key";
