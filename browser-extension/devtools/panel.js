@@ -120,7 +120,7 @@ function loadActiveTabData() {
                     option.value = index;
                     let name = agent.agent_id;
                     try {
-                        const parts = agent.agent_id.replace("agent://", "").split("/");
+                        const parts = agent.agent_id.replace(/^(creduent|agent):\/\//, "").split("/");
                         name = parts[parts.length - 1] || agent.agent_id;
                     } catch (e) {}
                     option.textContent = name;

@@ -13,7 +13,7 @@ The browser extension is the **web browsing identity layer** for the Creduent Pr
 **Goal:** Build a stable, privacy-first agent trust verifier that works silently in the background across all major browsers.
 **Creduent Alignment:** Protocol Phases 1-3 (Foundation, Ecosystem, Scale).
 
-- [x] **Automated Agent Detection:** Background service worker scans visited domains for `<meta name="creduent-agent">` tags, HTTP link headers, and `/.well-known/agent.json` files without any user action.
+- [x] **Automated Agent Detection:** Background service worker scans visited domains for `<meta name="creduent-agent">` tags, HTTP link headers, and `/.well-known/creduent.json` files without any user action.
 - [x] **Toolbar Trust Badges:** Real-time trust state displayed in the browser toolbar (`Trusted`, `Verified`, `Warning`, `Danger`, `Unverified`) backed by live registry lookups against `creduent.idevsec.com`.
 - [x] **Local Ed25519 Verification:** Zero-latency, zero-dependency signature checking using the native Web Crypto API (`crypto.subtle`) - no external library or server roundtrip required for cryptographic checks.
 - [x] **DevTools Playground Panel:** Dedicated verification inspector in the browser DevTools allowing developers to test payloads, inspect raw signatures, and debug Creduent resolution handshakes.
@@ -42,10 +42,10 @@ The browser extension is the **web browsing identity layer** for the Creduent Pr
 **Goal:** Surface Creduent trust signals not just in the toolbar, but inline on the developer platforms where agents are shared and reviewed.
 **Creduent Alignment:** Protocol Phase 4 (Creduent Playground, Agent Discovery API).
 
-- [ ] **Platform Trust Cards (GitHub):** Inject non-obtrusive inline trust cards on GitHub repository file views when they reference an `agent.json` - showing the agent's live Creduent status directly on the file preview page.
+- [ ] **Platform Trust Cards (GitHub):** Inject non-obtrusive inline trust cards on GitHub repository file views when they reference an `creduent.json` - showing the agent's live Creduent status directly on the file preview page.
 - [ ] **Platform Trust Cards (Hugging Face):** Inject trust overlays on Hugging Face model cards and Spaces when they declare Creduent agent identity.
-- [ ] **Platform Trust Cards (npm):** Surface inline Creduent status on npm package pages where `agent.json` references are detected in `package.json` or repository files.
-- [ ] **In-Browser Attestation Sandbox (DevTools):** Evolve the DevTools playground into a full local Creduent Playground - allowing developers to generate Ed25519 keypairs, sign `agent.json` documents, and validate signatures entirely client-side without registry interaction.
+- [ ] **Platform Trust Cards (npm):** Surface inline Creduent status on npm package pages where `creduent.json` references are detected in `package.json` or repository files.
+- [ ] **In-Browser Attestation Sandbox (DevTools):** Evolve the DevTools playground into a full local Creduent Playground - allowing developers to generate Ed25519 keypairs, sign `creduent.json` documents, and validate signatures entirely client-side without registry interaction.
 - [ ] **Agent Discovery Browser Action:** Add a browser action panel tab that queries the Creduent `GET /agents?capability=X` discovery API, letting users explore and verify the full registered agent ecosystem by capability directly from their browser.
 
 ---
@@ -53,12 +53,12 @@ The browser extension is the **web browsing identity layer** for the Creduent Pr
 ## Phase 4: Delegation, Hardware Trust & Standards - 2027+
 
 **Goal:** Render the full cryptographic proof chain that Creduent Phase 5 introduces visible and auditable directly in the browser.
-**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Prompt Integrity CREDUENT-006, TPM Attestation, DID Interoperability, IANA agent:// Registration).
+**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Prompt Integrity CREDUENT-006, TPM Attestation, DID Interoperability, IANA creduent:// Registration).
 
 - [ ] **CDT Chain Popup View:** Parse and render Creduent Delegation Token (CDT) chains in the popup card - showing the full authorization provenance path (Agent A authorized Agent B to call Service C) in a collapsible, human-readable format.
 - [ ] **Intent-to-Action Audit Badge:** Surface a distinct badge state for agents that publish cryptographically signed intent-to-action execution traces per CREDUENT-007, allowing users to verify at a glance that the agent acted within its declared authorization scope.
 - [ ] **Hardware-Attested Trust Tier Badge:** Render a distinct `Hardware Verified` toolbar badge when an agent's attestation includes a verified TPM 2.0 quote or Intel SGX/AWS Nitro enclave measurement - visually distinguishing it from software-only attestations.
 - [ ] **Prompt & Model Integrity Indicator (CREDUENT-006):** Display a verification state in the popup for agents that publish cryptographically signed system prompt hashes and model version identifiers.
 - [ ] **DID Resolution Support:** Resolve `did:creduent` and `did:web` decentralized identifiers natively inside the background service worker, supporting verification of agents not registered with the IDevSec reference registry.
-- [ ] **agent:// URI Handler:** Register the browser extension as a native protocol handler for `agent://` URIs once the scheme is formally registered with IANA, enabling direct one-click resolution of any Creduent agent identity from within the browser address bar.
+- [ ] **creduent:// URI Handler:** Register the browser extension as a native protocol handler for `creduent://` URIs once the scheme is formally registered with IANA, enabling direct one-click resolution of any Creduent agent identity from within the browser address bar.
 - [ ] **Offline Verification Mode:** Cache the Creduent registry root public key locally and fall back to purely offline Ed25519 signature validation when the registry is unreachable.

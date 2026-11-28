@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Update button links
         btnRegistry.href = agent.registry_url || "https://creduent.idevsec.com/resolver";
         if (agent.domain) {
-            btnSchema.href = `https://${agent.domain}/.well-known/agent.json`;
+            btnSchema.href = `https://${agent.domain}/.well-known/creduent.json`;
             btnSchema.style.display = "inline-block";
         } else {
             btnSchema.style.display = "none";
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 option.value = idx;
                 let name = agent.agent_id;
                 try {
-                    const parts = agent.agent_id.replace("agent://", "").split("/");
+                    const parts = agent.agent_id.replace(/^(creduent|agent):\/\//, "").split("/");
                     name = parts[parts.length - 1] || agent.agent_id;
                 } catch (e) {}
                 option.textContent = name;

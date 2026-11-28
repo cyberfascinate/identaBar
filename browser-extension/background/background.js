@@ -27,15 +27,20 @@ async function checkDomainAgent(tabId, url) {
 
         let agentData = null;
 
-        // Helper to fetch /.well-known/agent.json directly
+        // Helper to fetch /.well-known/creduent.json (with fallback to /.well-known/agent.json)
         async function tryFetchAgentJson(host) {
             try {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 3000); // 3s timeout
 
-                const response = await fetch(`https://${host}/.well-known/agent.json`, {
+                let response = await fetch(`https://${host}/.well-known/creduent.json`, {
                     signal: controller.signal,
                 });
+                if (!response.ok && response.status === 404) {
+                    response = await fetch(`https://${host}/.well-known/agent.json`, {
+                        signal: controller.signal,
+                    });
+                }
                 clearTimeout(timeoutId);
 
                 if (response.ok) {
@@ -131,8 +136,12 @@ async function checkDomainAgent(tabId, url) {
  */
 async function fetchRegistryAttestation(agentId, domain) {
     try {
-        const cleanAgentId =
-            agentId.startsWith("agent:/") && !agentId.startsWith("agent://") ? "agent://" + agentId.slice(7) : agentId;
+        let cleanAgentId = agentId;
+        if (agentId.startsWith("creduent:/") && !agentId.startsWith("creduent://")) {
+            cleanAgentId = "creduent://" + agentId.slice(10);
+        } else if (agentId.startsWith("agent:/") && !agentId.startsWith("agent://")) {
+            cleanAgentId = "agent://" + agentId.slice(7);
+        }
 
         const validation = await CreduentVerification.fetchAndVerifyRegistryAttestation(
             cleanAgentId,

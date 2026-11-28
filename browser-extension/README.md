@@ -8,7 +8,7 @@ IdentaBar is a client-side browser extension (Manifest V3) that verifies the ide
 
 ## Features
 
-- **Automated Agent Detection**: Automatically scans visited domains for meta tags (`<meta name="creduent-agent">`), link headers, or well-known JSON files (`/.well-known/agent.json`).
+- **Automated Agent Detection**: Automatically scans visited domains for meta tags (`<meta name="creduent-agent">`), link headers, or well-known JSON files (`/.well-known/creduent.json`).
 - **Toolbar Trust Badging**: Displays trust badges directly in the browser bar:
     - `★` **Trusted** (Gold) - Verified enterprise entity
     - `✓` **Verified** (Cyan) - Valid cryptographic signatures & records
