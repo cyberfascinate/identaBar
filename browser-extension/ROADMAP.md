@@ -1,10 +1,10 @@
 # IdentaBar Browser Extension - Roadmap
 
-The browser extension is the **web browsing identity layer** for the Creduent Protocol. Its role is to automatically detect AI agent declarations on websites a user visits and surface real-time cryptographic trust signals in the browser toolbar and DevTools - without requiring any manual configuration.
+The browser extension is the **web browsing identity and AI security layer** for the Creduent Protocol and the open agentic web. Its role is to automatically detect AI agent declarations and hidden prompt-injection vectors on websites a user visits and surface real-time cryptographic trust signals in the browser toolbar, page HUD, and DevTools.
 
 > [!NOTE]
-> **Status:** Published on Mozilla Add-ons (Firefox). Chrome Web Store and Edge Add-ons review in progress. Active Development.
-> This roadmap tracks against Creduent Protocol milestones. Protocol phase changes directly drive new extension capabilities.
+> **Status:** `v2.0.0` released. Published on Mozilla Add-ons (Firefox); `v2.0.0` Chrome Web Store, Firefox AMO, and Edge Add-ons submissions in progress.
+> This roadmap tracks against Creduent Protocol and IdentaBar product milestones.
 
 ---
 
@@ -17,48 +17,36 @@ The browser extension is the **web browsing identity layer** for the Creduent Pr
 - [x] **Toolbar Trust Badges:** Real-time trust state displayed in the browser toolbar (`Trusted`, `Verified`, `Warning`, `Danger`, `Unverified`) backed by live registry lookups against `creduent.idevsec.com`.
 - [x] **Local Ed25519 Verification:** Zero-latency, zero-dependency signature checking using the native Web Crypto API (`crypto.subtle`) - no external library or server roundtrip required for cryptographic checks.
 - [x] **DevTools Playground Panel:** Dedicated verification inspector in the browser DevTools allowing developers to test payloads, inspect raw signatures, and debug Creduent resolution handshakes.
-- [x] **Privacy First:** No browsing history, cookies, or user identifiers are collected or stored. All data remains in service worker memory within its lifetime.
-- [x] **Cross-Browser Compatibility:** Manifest V3 with `browser-compat.js` shim for unified Chrome/Edge/Brave/Firefox namespace handling.
+- [x] **Privacy First:** No browsing history, cookies, or user identifiers are collected or stored (`data_collection_permissions: { required: ["none"] }`).
+- [x] **Cross-Browser Compatibility:** Manifest V3 with `browser-compat.js` shim for unified Chrome/Edge/Brave/Firefox/Safari handling.
 - [x] **Firefox Add-on Release:** Published to the official Mozilla Add-ons directory.
 
 ---
 
-## Phase 2: Store Approvals & Protocol v2.0 Sync - July -> September 2026
+## Phase 2: v2.0 X-Ray, Multi-Protocol & Cross-Browser Packaging - Complete (Store Submissions Pending)
 
-**Goal:** Expand market coverage across all Chromium stores and keep the extension aligned with Creduent Protocol v2.0.
-**Creduent Alignment:** Protocol Phase 4 (Schema Decoupling v2.0, Short-Lived Attestation Windows, Capability-Level Attestations).
+**Goal:** Unify local DOM prompt-injection inspection, neutral multi-protocol AI surface discovery, offline verification, and clean per-browser distribution builds.
+**Creduent Alignment:** Protocol v2.4.0 (`creduent://` URI scheme, Offline Verification, Cache TTL).
 
-- [ ] **Chrome Web Store Launch:** Ship the Manifest V3 extension live on the Google Chrome Web Store.
-- [ ] **Microsoft Edge Add-ons Launch:** Publish to the Microsoft Edge Add-ons store.
-- [ ] **Schema v2.0 Popup Rendering:** Update the popup attestation card to correctly display both v2.0 decoupled agent documents (identity + policy separately) and legacy v1.x flat documents without breaking existing UX flows.
-- [ ] **Attestation Expiry Indicator:** Display a visible expiry countdown in the popup card when an agent's attestation is within 7 days of its 30-day TTL, with a visual `Expiring Soon` badge state.
-- [ ] **Capability-Level Trust Breakdown:** Expand the popup card to show per-capability attestation status (e.g. `osint: Verified`, `code_execution: Unverified`) for agents using Creduent capability-level attestations.
-- [ ] **Local Cache Optimization (5-min TTL):** Implement an in-memory LRU cache in the service worker to prevent redundant registry calls on every page navigation for the same domain.
-
----
-
-## Phase 3: Developer Visibility & Platform Integration - October -> December 2026
-
-**Goal:** Surface Creduent trust signals not just in the toolbar, but inline on the developer platforms where agents are shared and reviewed.
-**Creduent Alignment:** Protocol Phase 4 (Creduent Playground, Agent Discovery API).
-
-- [ ] **Platform Trust Cards (GitHub):** Inject non-obtrusive inline trust cards on GitHub repository file views when they reference an `creduent.json` - showing the agent's live Creduent status directly on the file preview page.
-- [ ] **Platform Trust Cards (Hugging Face):** Inject trust overlays on Hugging Face model cards and Spaces when they declare Creduent agent identity.
-- [ ] **Platform Trust Cards (npm):** Surface inline Creduent status on npm package pages where `creduent.json` references are detected in `package.json` or repository files.
-- [ ] **In-Browser Attestation Sandbox (DevTools):** Evolve the DevTools playground into a full local Creduent Playground - allowing developers to generate Ed25519 keypairs, sign `creduent.json` documents, and validate signatures entirely client-side without registry interaction.
-- [ ] **Agent Discovery Browser Action:** Add a browser action panel tab that queries the Creduent `GET /agents?capability=X` discovery API, letting users explore and verify the full registered agent ecosystem by capability directly from their browser.
+- [x] **Local Prompt-Injection X-Ray (`v2.0`):** Zero-telemetry client-side detection of hidden DOM/CSS vectors, CSS `::before`/`::after` `content:`, open Shadow DOMs, SVG text/metadata, Unicode Tag smuggling (`U+E0000-U+E007F`), and Bidi/zero-width overrides with live on-page highlighting and an isolated Shadow-DOM Floating HUD.
+- [x] **Copy & Paste-Safe Guard:** Optional auto-stripping of invisible Unicode/Bidi sequences on `copy` and on `paste` inside AI workspaces.
+- [x] **Multi-Protocol Surface Discovery:** Neutral inspection of `creduent.json`, Google A2A (`agent-card.json`), Anthropic MCP (`mcp.json`), `ai-plugin.json`, `llms.txt` / `llms-full.txt`, `robots.txt` AI crawler rules, and WebMCP (`navigator.modelContext`).
+- [x] **3-Tab Dark-Glass Popup & Audit Export:** Trust Score Ring, 6-vector X-Ray breakdown, inline manifest previews, per-domain policies, 7-day expiry warnings, and Shareable Markdown Audit export.
+- [x] **Local Cache Optimization (5-min TTL) & Offline Mode:** 5-minute in-memory cache TTL, HTTP `410` revocation purge, and cached root-key offline Ed25519 verification.
+- [x] **Public Platform Trust Cards:** Non-obtrusive inline trust pills on GitHub repositories, Hugging Face model cards/Spaces, and npm package pages.
+- [x] **Clean Per-Browser Builds (`build-ext.js`):** Automated generation of `dist/chrome/`, `dist/firefox/`, and `dist/safari/` target bundles.
+- [ ] **Store Submissions (`v2.0.0`):** Ship `v2.0.0` across Chrome Web Store, Mozilla Add-ons (AMO), and Microsoft Edge Add-ons.
 
 ---
 
-## Phase 4: Delegation, Hardware Trust & Standards - 2027+
+## Phase 3: Delegation, Hardware Trust & Standards - 2027+
 
-**Goal:** Render the full cryptographic proof chain that Creduent Phase 5 introduces visible and auditable directly in the browser.
-**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Prompt Integrity CREDUENT-006, TPM Attestation, DID Interoperability, IANA creduent:// Registration).
+**Goal:** Render the full cryptographic proof chain and hardware-attested trust tiers directly in the browser.
+**Creduent Alignment:** Protocol Phase 5 (CDT Specification CREDUENT-007, Prompt Integrity CREDUENT-006, TPM Attestation, DID Interoperability).
 
 - [ ] **CDT Chain Popup View:** Parse and render Creduent Delegation Token (CDT) chains in the popup card - showing the full authorization provenance path (Agent A authorized Agent B to call Service C) in a collapsible, human-readable format.
-- [ ] **Intent-to-Action Audit Badge:** Surface a distinct badge state for agents that publish cryptographically signed intent-to-action execution traces per CREDUENT-007, allowing users to verify at a glance that the agent acted within its declared authorization scope.
-- [ ] **Hardware-Attested Trust Tier Badge:** Render a distinct `Hardware Verified` toolbar badge when an agent's attestation includes a verified TPM 2.0 quote or Intel SGX/AWS Nitro enclave measurement - visually distinguishing it from software-only attestations.
+- [ ] **Intent-to-Action Audit Badge:** Surface a distinct badge state for agents that publish cryptographically signed intent-to-action execution traces per CREDUENT-007.
+- [ ] **Hardware-Attested Trust Tier Badge:** Render a distinct `Hardware Verified` toolbar badge when an agent's attestation includes a verified TPM 2.0 quote or Intel SGX/AWS Nitro enclave measurement.
 - [ ] **Prompt & Model Integrity Indicator (CREDUENT-006):** Display a verification state in the popup for agents that publish cryptographically signed system prompt hashes and model version identifiers.
-- [ ] **DID Resolution Support:** Resolve `did:creduent` and `did:web` decentralized identifiers natively inside the background service worker, supporting verification of agents not registered with the IDevSec reference registry.
-- [ ] **creduent:// URI Handler:** Register the browser extension as a native protocol handler for `creduent://` URIs once the scheme is formally registered with IANA, enabling direct one-click resolution of any Creduent agent identity from within the browser address bar.
-- [ ] **Offline Verification Mode:** Cache the Creduent registry root public key locally and fall back to purely offline Ed25519 signature validation when the registry is unreachable.
+- [ ] **DID Resolution Support:** Resolve `did:creduent` and `did:web` decentralized identifiers natively inside the background service worker.
+- [ ] **Native `creduent://` URI Handler:** Register the browser extension as a protocol handler for `creduent://` URIs for one-click address-bar resolution.
