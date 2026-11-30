@@ -5,6 +5,12 @@ All notable changes to the IdentaBar project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-01
+
+### Changed
+- **VS Code Extension Store Listing Sync (`vscode-extension/package.json`)**: Bumped VS Code extension to `2.0.1` with updated v2.0 description and `README.md` / `ROADMAP.md` bundled for Open VSX and Visual Studio Marketplace.
+- **CI Runner Node.js 22**: Updated `.github/workflows/publish-vscode.yml` to Node.js `22` to satisfy `@vscode/vsce@4.1.1` and `ovsx@1.4.0` engine requirements cleanly.
+
 ## [2.0.0] - 2026-11-29
 
 ### Added
