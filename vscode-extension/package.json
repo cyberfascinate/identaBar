@@ -1,8 +1,8 @@
 {
     "name": "identabar",
     "displayName": "IdentaBar Client for VS Code",
-    "description": "Cryptographic AI Agent identity verifier and attestation gatekeeper using the Creduent protocol.",
-    "version": "2.0.0",
+    "description": "Cryptographic AI agent attestation, Prompt-Injection X-Ray diagnostics, and Creduent identity lifecycle for VS Code.",
+    "version": "2.0.1",
     "publisher": "IDevSec",
     "license": "Apache-2.0",
     "icon": "resources/icon.png",
