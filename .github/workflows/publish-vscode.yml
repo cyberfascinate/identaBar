@@ -1,0 +1,43 @@
+name: Publish VS Code Extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies & compile
+        working-directory: vscode-extension
+        run: |
+          npm install
+          npm run compile
+
+      - name: Package VSIX
+        working-directory: vscode-extension
+        run: npx --yes @vscode/vsce package --no-yarn
+
+      - name: Publish to Open VSX (OIDC Trusted Publisher)
+        working-directory: vscode-extension
+        run: npx --yes ovsx publish *.vsix
+
+      - name: Publish to Visual Studio Marketplace
+        if: ${{ secrets.VSCE_PAT != '' }}
+        working-directory: vscode-extension
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --packagePath *.vsix -p "$VSCE_PAT"
