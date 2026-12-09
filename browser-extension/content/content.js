@@ -729,4 +729,20 @@ function renderInlinePlatformBadge(data) {
         `background:${bg};border:1px solid ${border};color:${fg};line-height:1.4;`;
 }
 
+document.addEventListener(
+    "click",
+    (e) => {
+        const anchor = e.target && typeof e.target.closest === "function" ? e.target.closest("a[href]") : null;
+        if (!anchor) return;
+        const href = (anchor.getAttribute("href") || "").trim();
+        if (/^(creduent|web\+creduent):\/\//i.test(href)) {
+            e.preventDefault();
+            if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) {
+                chrome.runtime.sendMessage({ action: "openCreduentUri", uri: href });
+            }
+        }
+    },
+    true
+);
+
 runPageScan();

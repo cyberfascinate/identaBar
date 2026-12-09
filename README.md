@@ -31,7 +31,7 @@ Cross-platform cryptographic verification module shared between both clients: RF
 Run `node sync-shared.js` at the root to link `shared/` into both extensions (`--copy` for recursive CI copies).
 
 ### `browser-extension/`
-Manifest V3 extension with a 3-tab dark-glass popup (`Overview`, `X-Ray`, `Surfaces`), DevTools verification playground, Trust Score Ring, Shareable Markdown Audit export, and inline trust pills on GitHub, Hugging Face, and npm.
+Manifest V3 extension with a 3-tab dark-glass popup (`Overview`, `X-Ray`, `Surfaces`), DevTools verification playground, Trust Score Ring, Shareable Markdown Audit export, `creduent` omnibox + `creduent://` link interception, and inline trust pills on GitHub, Hugging Face, and npm.
 
 - **Build browser targets:** Run `node build-ext.js` to generate clean target bundles in `dist/chrome/` (Chrome, Edge, Brave, Arc, Opera), `dist/firefox/` (Firefox 142+ / Mozilla AMO), and `dist/safari/` (Safari WebKit).
 - **Browser Extension Idea Originator:** [Madhura Suryawanshi](https://www.linkedin.com/in/madhura-suryawanshi-9ba285309/)
