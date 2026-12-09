@@ -582,6 +582,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         return false;
     }
 
+    if (request.action === "openCreduentUri" && request.uri) {
+        const resolverUrl = buildCreduentResolverUrl(request.uri);
+        if (resolverUrl && chrome.tabs && chrome.tabs.create) {
+            chrome.tabs.create({ url: resolverUrl });
+        }
+        return false;
+    }
+
     if (request.action === "agentMetaFound" && request.agentId) {
         const tabId = sender.tab ? sender.tab.id : null;
         const url = sender.tab ? sender.tab.url : null;
@@ -590,6 +598,50 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }
     }
 });
+
+function normalizeCreduentOmniboxUri(raw) {
+    const trimmed = String(raw || "").trim();
+    if (!trimmed) return null;
+    if (/^web\+creduent:\/\//i.test(trimmed)) {
+        return "creduent://" + trimmed.slice("web+creduent://".length);
+    }
+    if (/^creduent:\/\//i.test(trimmed)) {
+        return "creduent://" + trimmed.slice("creduent://".length);
+    }
+    if (!trimmed.includes("://")) {
+        return "creduent://" + trimmed.replace(/^\/+/, "");
+    }
+    return null;
+}
+
+function buildCreduentResolverUrl(raw) {
+    const canonical = normalizeCreduentOmniboxUri(raw);
+    if (!canonical) return null;
+    return "https://creduent.idevsec.com/resolver?uri=" + encodeURIComponent(canonical);
+}
+
+if (typeof chrome !== "undefined" && chrome.omnibox) {
+    chrome.omnibox.onInputChanged.addListener((text, suggest) => {
+        const canonical = normalizeCreduentOmniboxUri(text);
+        if (!canonical) return;
+        suggest([
+            {
+                content: canonical,
+                description: "Resolve Creduent agent identity: " + canonical,
+            },
+        ]);
+    });
+
+    chrome.omnibox.onInputEntered.addListener((text, disposition) => {
+        const resolverUrl = buildCreduentResolverUrl(text);
+        if (!resolverUrl || !chrome.tabs) return;
+        if (disposition === "currentTab") {
+            chrome.tabs.update({ url: resolverUrl });
+        } else {
+            chrome.tabs.create({ url: resolverUrl });
+        }
+    });
+}
 
 async function resolveMetaAgent(tabId, url, agentId) {
     try {
