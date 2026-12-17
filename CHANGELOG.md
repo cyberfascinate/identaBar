@@ -5,9 +5,10 @@ All notable changes to the IdentaBar project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.9.0] - 2026-12-18
 
 ### Added
+- **TLS-Style Agent Certificate Modal (`browser-extension/popup/`)**: Added `View Agent Certificate` button and modal displaying Subject (`creduent://...`), Authority/Issuer, Status, DNSSEC Binding, Validity, Ed25519 Public Key, live WebCrypto SHA-256 Key Fingerprint, Proof, and `Export W3C VC v2.0` link.
 - **Direct `creduent://` Omnibox & Link Resolution (`manifest.json`, `background/background.js`, `content/content.js`)**: Added `creduent` omnibox keyword and `creduent://` / `web+creduent://` anchor-click interception to resolve agent URIs directly via `https://creduent.idevsec.com/resolver?uri=...`.
 
 ## [2.0.1] - 2026-12-01
