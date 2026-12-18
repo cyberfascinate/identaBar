@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "IdentaBar",
-    "version": "2.0.0",
+    "version": "2.9.0",
     "description": "Verify AI Agent identities, scan Creduent/A2A/MCP/llms.txt surfaces, and detect hidden prompt-injection traps on any website.",
     "browser_specific_settings": {
         "gecko": {

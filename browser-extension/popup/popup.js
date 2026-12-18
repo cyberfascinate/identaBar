@@ -781,4 +781,69 @@ document.addEventListener("DOMContentLoaded", () => {
             pingStatus.style.color = "var(--sys-red)";
         }
     });
+
+    // Agent Certificate Modal (v2.9.0)
+    const btnViewCert = document.getElementById("btn-view-cert");
+    const certModal = document.getElementById("cert-modal");
+    const certBackdrop = document.getElementById("cert-backdrop");
+    const btnCloseCert = document.getElementById("btn-close-cert");
+    const btnCloseCertFooter = document.getElementById("btn-close-cert-footer");
+
+    async function computeKeyFingerprint(pubKeyStr) {
+        if (!pubKeyStr) return "Unavailable";
+        try {
+            const rawB64 = pubKeyStr.startsWith("ed25519:") ? pubKeyStr.slice(8) : pubKeyStr;
+            const bin = atob(rawB64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const digest = await crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(digest))
+                .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
+                .join(":");
+        } catch {
+            return "Unavailable";
+        }
+    }
+
+    function closeCertModal() {
+        if (certModal) certModal.style.display = "none";
+    }
+
+    if (btnViewCert && certModal) {
+        btnViewCert.addEventListener("click", async () => {
+            if (!currentAgent) return;
+            const agentUri = currentAgent.agent_id || "N/A";
+            document.getElementById("cert-subject").textContent = agentUri;
+            document.getElementById("cert-authority").textContent =
+                currentAgent.authority || currentAgent.issuer || "creduent://creduent/registry";
+            const statusEl = document.getElementById("cert-status");
+            const lvl = (currentAgent.level || "verified").toUpperCase();
+            statusEl.textContent = lvl;
+            statusEl.style.color =
+                lvl === "REVOKED" ? "var(--sys-red)" : lvl === "EXPIRED" ? "var(--sys-orange)" : "var(--sys-green)";
+            document.getElementById("cert-dnssec").textContent =
+                currentAgent.dnssec_verified ? "DNSSEC Verified" : "DNS TXT Bound";
+            document.getElementById("cert-validity").textContent =
+                currentAgent.expires_at || currentAgent.valid_until || currentAgent.issued_at || "Active";
+            document.getElementById("cert-pubkey").textContent = currentAgent.public_key || "N/A";
+            document.getElementById("cert-fingerprint").textContent = "Computing...";
+            document.getElementById("cert-proof").textContent =
+                currentAgent.signature || currentAgent.proof || "Ed25519Signature2020 (W3C VC v2.0)";
+            const cleanId = agentUri.replace(/^(creduent|agent):\/\//, "");
+            document.getElementById("cert-vc-link").href =
+                `https://creduent.idevsec.com/attest/${cleanId}/vc`;
+            certModal.style.display = "flex";
+            document.getElementById("cert-fingerprint").textContent =
+                await computeKeyFingerprint(currentAgent.public_key);
+        });
+    }
+
+    if (certBackdrop) certBackdrop.addEventListener("click", closeCertModal);
+    if (btnCloseCert) btnCloseCert.addEventListener("click", closeCertModal);
+    if (btnCloseCertFooter) btnCloseCertFooter.addEventListener("click", closeCertModal);
+    document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && certModal && certModal.style.display !== "none") {
+            closeCertModal();
+        }
+    });
 });

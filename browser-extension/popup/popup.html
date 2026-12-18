@@ -175,6 +175,10 @@
             <span class="row-label">Capabilities</span>
             <div class="tags-container" id="capabilities-tags"></div>
           </div>
+
+          <div class="row">
+            <button class="btn btn-secondary btn-full" id="btn-view-cert" type="button">View Agent Certificate</button>
+          </div>
         </section>
 
         <!-- Shareable Audit Report -->
@@ -259,8 +263,62 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <a href="https://creduent.idevsec.com" target="_blank" rel="noopener" class="footer-link">IdentaBar v2.0.0 · Zero Telemetry · IDevSec</a>
+      <a href="https://creduent.idevsec.com" target="_blank" rel="noopener" class="footer-link">IdentaBar v2.9.0 · Zero Telemetry · IDevSec</a>
     </footer>
+
+    <!-- Agent Certificate Modal (v2.9.0) -->
+    <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" style="display: none;">
+      <div class="cert-backdrop" id="cert-backdrop"></div>
+      <div class="cert-dialog">
+        <div class="cert-header">
+          <div class="cert-title-group">
+            <span class="cert-lock-icon" aria-hidden="true">&#128274;</span>
+            <h2 id="cert-modal-title" class="cert-title">Creduent Agent Certificate</h2>
+          </div>
+          <button class="icon-btn-sm" id="btn-close-cert" type="button" aria-label="Close certificate">&times;</button>
+        </div>
+        <div class="cert-body">
+          <div class="cert-field">
+            <span class="cert-label">Issued To (Subject)</span>
+            <span class="cert-val mono" id="cert-subject">creduent://...</span>
+          </div>
+          <div class="cert-grid">
+            <div class="cert-field">
+              <span class="cert-label">Authority (Issuer)</span>
+              <span class="cert-val mono" id="cert-authority">creduent://creduent/registry</span>
+            </div>
+            <div class="cert-field">
+              <span class="cert-label">Status</span>
+              <span class="cert-val" id="cert-status">ACTIVE</span>
+            </div>
+            <div class="cert-field">
+              <span class="cert-label">DNSSEC Binding</span>
+              <span class="cert-val" id="cert-dnssec">DNS TXT Bound</span>
+            </div>
+            <div class="cert-field">
+              <span class="cert-label">Valid Until</span>
+              <span class="cert-val mono" id="cert-validity">N/A</span>
+            </div>
+          </div>
+          <div class="cert-field">
+            <span class="cert-label">Ed25519 Public Key</span>
+            <div class="cert-box mono" id="cert-pubkey">ed25519:...</div>
+          </div>
+          <div class="cert-field">
+            <span class="cert-label">SHA-256 Key Fingerprint</span>
+            <div class="cert-box mono" id="cert-fingerprint">Computing...</div>
+          </div>
+          <div class="cert-field">
+            <span class="cert-label">W3C VC v2.0 / Cryptographic Proof</span>
+            <div class="cert-box mono" id="cert-proof">N/A</div>
+          </div>
+        </div>
+        <div class="cert-footer">
+          <a href="#" target="_blank" rel="noopener" class="cert-vc-link" id="cert-vc-link">Export W3C VC v2.0 &rarr;</a>
+          <button class="pill-btn" id="btn-close-cert-footer" type="button">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="../lib/browser-compat.js"></script>
